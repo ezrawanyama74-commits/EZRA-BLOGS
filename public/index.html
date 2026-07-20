@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="KnK7fMRavFEkhzW_yI5F8W7LAt7twSg7p9Aj5OWXHwc" />
+    <title>Ezra Wanyama Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-card { background: var(--bg-card); padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s ease; }
+        .blog-card.search-match-top { border: 2px solid var(--accent-neon); box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transform: scale(1.02); }
+        .blog-title { color: var(--accent-neon); margin-bottom: 10px; font-size: 1.5rem; }
+        .blog-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px; }
+        .blog-body { line-height: 1.6; margin-bottom: 20px; white-space: pre-wrap; }
+        .blog-injected-img { width: 50%; max-width: 320px; max-height: 280px; display: block; margin: 20px auto; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); }
+        .interaction-bar { display: flex; gap: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding: 15px 0 10px 0; }
+        .interaction-btn { background: transparent; border: none; color: var(--text-main); font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: 0.9rem; transition: 0.2s; }
+        .interaction-btn:hover { color: var(--accent-neon); }
+        .reference-section { margin-top: 20px; padding: 12px; background: #0B0F19; border-left: 3px solid var(--accent-purple); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted); }
+        
+        /* Persistent Comment Thread Boxes */
+        .comments-display-box { background: #0B0F19; padding: 10px; border-radius: 6px; margin-top: 10px; border: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; }
+        .single-comment-item { padding: 5px 8px; background: rgba(255,255,255,0.03); margin-bottom: 5px; border-radius: 4px; border-left: 2px solid var(--accent-purple); }
+        
+        #forum-sidebar { position: fixed; top: 0; right: -350px; width: 320px; height: 100vh; background: #111827; border-left: 2px solid var(--accent-neon); z-index: 2000; padding: 30px 20px; box-shadow: -5px 0 25px rgba(0,0,0,0.7); transition: right 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99); display: flex; flex-direction: column; }
+        #forum-sidebar.open { right: 0; }
+        .close-forum { background: transparent; border: none; color: #EF4444; font-size: 1.5rem; cursor: pointer; align-self: flex-end; margin-bottom: 20px; }
+        .forum-messages { flex-grow: 1; overflow-y: auto; background: #0B0F19; border-radius: 8px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.05); }
+        .forum-input-box { display: flex; gap: 10px; }
+        .forum-input-box input { flex-grow: 1; background: #0B0F19; border: 1px solid rgba(255,255,255,0.1); padding: 10px; border-radius: 6px; color: white; outline: none; }
+        .forum-send-btn { background: var(--accent-purple); border: none; color: white; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .forum-msg { background: var(--bg-card); padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; font-size: 0.9rem; border-left: 3px solid var(--accent-neon); }
+        @media (max-width: 600px) { .blog-injected-img { width: 75%; max-height: 250px; } }
+    </style>
+</head>
+<body>
+    <div id="welcome-splash">
+        <div class="animation-container">
+            <img src="/images/logo.jpg" alt="Ezra Wanyama" class="splash-avatar" onerror="this.src='https://picsum.photos'">
+            <h1 class="moving-text">WELCOME TO EZRA WANYAMA BLOG</h1>
+            <button onclick="enterSite()" class="enter-btn">Explore Blogs</button>
+        </div>
+    </div>
+    <header class="main-header">
+        <div class="logo-area">
+            <img src="/images/logo.jpg" alt="Logo" class="nav-logo" onerror="this.src='https://picsum.photos'">
+            <span>Ezra Wanyama</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search blog number..." onkeyup="filterBlogs()">
+        </div>
+        <div class="hamburger-menu" onclick="toggleForum(true)">
+            <div></div><div></div><div></div>
+        </div>
+    </header>
+    <div id="forum-sidebar">
+        <button class="close-forum" onclick="toggleForum(false)">✕</button>
+        <h3 style="color: var(--accent-neon); margin-bottom: 5px;">🌐 Global Discussion</h3>
+        <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px;">Interact in real time with our offline local community thread.</p>
+        <div class="forum-messages" id="forum-chat">
+            <div class="forum-msg"><strong>System Bot:</strong> Welcome to the Ezra Wanyama Live Hub! Leave your messages below.</div>
+        </div>
+        <div class="forum-input-box">
+            <input type="text" id="forum-message-input" placeholder="Say something...">
+            <button class="forum-send-btn" onclick="sendForumMessage()">Send</button>
+        </div>
+    </div>
+    <main class="content-container">
+        <div id="blog-feed">Loading permanent content...</div>
+    </main>
+    <script>
+        let allBlogs = [];
+        function enterSite() {
+            const splash = document.getElementById('welcome-splash');
+            splash.style.transform = 'translateY(-100%)';
+            setTimeout(() => { splash.style.display = 'none'; }, 800);
+        }
+        function toggleForum(open) {
+            const sidebar = document.getElementById('forum-sidebar');
+            if (open) sidebar.classList.add('open');
+            else sidebar.classList.remove('open');
+        }
+        function sendForumMessage() {
+            const input = document.getElementById('forum-message-input');
+            const messageText = input.value.trim();
+            if (!messageText) return;
+            const chatWindow = document.getElementById('forum-chat');
+            const newMsg = document.createElement('div');
+            newMsg.className = 'forum-msg';
+            newMsg.innerHTML = `<strong>Guest User:</strong> ${messageText}`;
+            chatWindow.appendChild(newMsg);
+            input.value = '';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+        document.getElementById('forum-message-input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendForumMessage();
+        });
+        async function loadBlogs() {
+            try {
+                const res = await fetch('/api/blogs');
+                allBlogs = await res.json();
+                renderBlogs(allBlogs);
+            } catch (err) {
+                document.getElementById('blog-feed').innerHTML = `<p style="text-align:center; color: #EF4444;">Offline database parsing issue.</p>`;
+            }
+        }
+        function renderBlogs(blogsToDisplay, exactMatchId = "") {
+            const feed = document.getElementById('blog-feed');
+            if (blogsToDisplay.length === 0) {
+                feed.innerHTML = `<p style="text-align:center; color: var(--text-muted);">No matching records found.</p>`;
+                return;
+            }
+            feed.innerHTML = blogsToDisplay.map((blog) => {
+                const isExactMatch = blog.id.toUpperCase() === exactMatchId.toUpperCase();
+                const cardClass = isExactMatch ? 'blog-card search-match-top' : 'blog-card';
+                
+                const likesCount = blog.likes || 0;
+                const commentsArray = blog.comments || [];
+                const commentsHTML = commentsArray.map(c => `<div class="single-comment-item">${c}</div>`).join('');
+
+                return `
+                    <article class="${cardClass}">
+                        <h2 class="blog-title">${blog.title}</h2>
+                        <div class="blog-meta">Published: ${blog.date} | ID Token: ${blog.id}</div>
+                        <div class="blog-body">${blog.content}</div>
+                        
+                        <div class="reference-section">
+                            <strong>📌 Index Reference:</strong> Ezra Wanyama Collection, Item ${blog.id}. Permanent Object Record.
+                        </div>
+
+                        <div class="interaction-bar">
+                            <button class="interaction-btn" onclick="likePost('${blog.id}', this)">❤️ <span class="like-count">${likesCount}</span> Likes</button>
+                            <button class="interaction-btn" onclick="triggerComment('${blog.id}')">💬 Comment</button>
+                            <button class="interaction-btn" onclick="sharePost('${blog.title}')">🔗 Share</button>
+                        </div>
+
+                        <div class="comments-display-box">
+                            <strong style="color: var(--accent-purple);">Comments Section:</strong>
+                            <div style="margin-top:5px;">${commentsHTML || '<span style="color:var(--text-muted)">No comments yet.</span>'}</div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+        async function likePost(blogId, btn) {
+            const res = await fetch('/api/blogs/like', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ blogId })
+            });
+            if (res.ok) {
+                const data = await res.json();
+                btn.querySelector('.like-count').innerText = data.likes;
+                btn.style.color = 'var(--accent-neon)';
+            }
+        }
+        async function triggerComment(blogId) {
+            const text = prompt("Write your public comment response:");
+            if (!text) return;
+            const res = await fetch('/api/blogs/comment', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ blogId, text })
+            });
+            if (res.ok) {
+                loadBlogs();
+            }
+        }
+        function filterBlogs() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            if (!query) { renderBlogs(allBlogs); return; }
+            let exactMatches = [];
+            let contentMatches = [];
+            allBlogs.forEach(blog => {
+                const bId = blog.id.toLowerCase();
+                if (bId === query) { exactMatches.push(blog); }
+                else if (bId.includes(query) || blog.title.toLowerCase().includes(query) || blog.content.toLowerCase().includes(query)) { contentMatches.push(blog); }
+            });
+            const orderedResults = [...exactMatches, ...contentMatches];
+            renderBlogs(orderedResults, query);
+        }
+        function sharePost(title) {
+            if (navigator.share) { navigator.share({ title: title, url: window.location.href }); }
+            else { alert(`Link generated for share: ${title} - ${window.location.href}`); }
+        }
+        loadBlogs();
+    </script>
+</body>
+</html>

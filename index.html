@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="KnK7fMRavFEkhzW_yI5F8W7LAt7twSg7p9Aj5OWXHwc" />
+    <title>Ezra Wanyama Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Welcome Splash Page -->
+    <div id="welcome-splash">
+        <div class="animation-container">
+            <img src="/images/logo.jpg" alt="Ezra Wanyama" class="splash-avatar" onerror="this.src='https://picsum.photos'">
+            <h1 class="moving-text">WELCOME TO EZRA WANYAMA BLOG</h1>
+            <button onclick="enterSite()" class="enter-btn">Explore Blogs</button>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="main-header">
+        <div class="logo-area">
+            <img src="/images/logo.jpg" alt="Logo" class="nav-logo" onerror="this.src='https://picsum.photos'">
+            <span>Ezra Wanyama</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search blogs...">
+        </div>
+        <div class="hamburger-menu" onclick="toggleForum()">
+            <div></div><div></div><div></div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-container">
+        <!-- Blog posts will render dynamically here -->
+        <div id="blog-feed">
+            <p style="text-align:center; color: var(--text-muted);">No blogs published yet. Add your first post from the admin dashboard!</p>
+        </div>
+    </main>
+
+    <script>
+        function enterSite() {
+            document.getElementById('welcome-splash').style.transform = 'translateY(-100%)';
+        }
+        function toggleForum() {
+            alert('Global Discussion Forum opening...');
+        }
+    </script>
+</body>
+</html>
+
